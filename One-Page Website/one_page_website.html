@@ -7,20 +7,29 @@
     <title>My One-Page Website</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            background-color: #E8F3EE !important;
+        }
+
         body {
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #E8F3EE;
+            background-color: #E8F3EE !important;
             color: #29483B;
             line-height: 1.6;
+            min-height: 100vh;
         }
 
         header {
             background-color: #29483B;
             color: white;
             text-align: center;
-            padding: 35px 20px;
+            padding: 40px 20px;
         }
 
         header h1 {
@@ -28,14 +37,10 @@
             font-size: 32px;
         }
 
-        header p {
-            margin-bottom: 0;
-        }
-
         nav {
             background-color: #C6DED2;
             text-align: center;
-            padding: 15px;
+            padding: 16px;
         }
 
         nav a {
@@ -94,6 +99,7 @@
             color: white;
             cursor: pointer;
             padding: 10px 22px;
+            border: none;
         }
 
         input[type="submit"]:hover {
@@ -113,7 +119,6 @@
             margin-top: 30px;
         }
 
-        /* LIGHTBOX IMAGE GALLERY */
         .lightbox {
             display: none;
             position: fixed;
@@ -164,13 +169,11 @@
 
 <body>
 
-    <!-- HEADER -->
     <header>
         <h1>Welcome to My Website</h1>
         <p>A little place for my favorite things</p>
     </header>
 
-    <!-- NAVIGATION -->
     <nav>
         <a href="#home">HOME</a>
         <a href="#pictures">PICTURES</a>
@@ -178,13 +181,11 @@
         <a href="#video">VIDEO</a>
     </nav>
 
-    <!-- HOME SECTION -->
     <section id="home">
         <h2>Home</h2>
         <p>Welcome to my one-page website! Here you can find information about my favorite animals, a contact form, and a video.</p>
     </section>
 
-    <!-- PICTURES SECTION -->
     <section id="pictures">
         <h2>My Favorite Animals</h2>
 
@@ -197,7 +198,6 @@
              onclick="openLightbox(this)">
     </section>
 
-    <!-- CONTACT SECTION -->
     <section id="contact">
         <h2>Contact Us</h2>
 
@@ -216,7 +216,6 @@
         </form>
     </section>
 
-    <!-- VIDEO SECTION -->
     <section id="video">
         <h2>My Favorite Video</h2>
 
@@ -227,19 +226,16 @@
         </iframe>
     </section>
 
-    <!-- LIGHTBOX -->
     <div id="myLightbox" class="lightbox" onclick="closeLightbox()">
         <span class="close" onclick="closeLightbox()">&times;</span>
         <img id="lightboxImage" src="" alt="Enlarged animal image"
              onclick="event.stopPropagation()">
     </div>
 
-    <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 My One-Page Website. All rights reserved.</p>
     </footer>
 
-    <!-- JAVASCRIPT -->
     <script>
         function openLightbox(image) {
             document.getElementById("myLightbox").style.display = "flex";
