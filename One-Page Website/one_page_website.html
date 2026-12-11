@@ -1,58 +1,257 @@
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>One-Page Website</title>
-        <meta charset="UTF-8">
-    </head>
-    <body>
-        <!-- NAVIGATION -->
-        <nav>
-    <a href="#home">HOME</a><br>
-    <a href="#pictures">PICTURES</a><br>
-    <a href="#contact">CONTACT</a><br>
-    <a href="#video">VIDEO</a>
-</nav>
-                <!-- HOME SECTION -->
-        <section id="home">
-            <h1>Welcome to My One-Page Website</h1>
-            <p>Welcome to my website! This page contains information, pictures, a contact form, and a video.</p>
-        </section>
-                <!-- PICTURES SECTION -->
-   <section id="pictures">
-    <h2>My Favorite Animals</h2>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My One-Page Website</title>
 
-    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d" alt="Dog" width="300" height="200">
-    <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131" alt="Cat" width="300" height="200">
-        <section id="contact">
-    <h2>Contact Us</h2>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    <form>
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name">
+        html {
+            background-color: #E8F3EE !important;
+        }
 
-        <br><br>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #E8F3EE !important;
+            color: #29483B;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email">
+        header {
+            background-color: #29483B;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
 
-        <br><br>
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
 
-        <input type="submit" value="Submit">
-    </form>
-</section>
-<!-- VIDEO SECTION -->
-<section id="video">
-    <h2>My Favorite Video</h2>
+        nav {
+            background-color: #C6DED2;
+            text-align: center;
+            padding: 16px;
+        }
 
-    <iframe width="560" height="315"
-        src="https://www.youtube.com/embed/rT_I_GV_oEM"
-        title="Cute Puppies Compilation"
-        allowfullscreen>
-    </iframe>
-</section>
-<!-- FOOTER -->
-<footer>
-    <p>&copy; 2026 My One-Page Website. All rights reserved.</p>
-</footer>
-    </body>
+        nav a {
+            color: #29483B;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+        }
+
+        nav a:hover {
+            color: #54866B;
+        }
+
+        section {
+            background-color: white;
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #416B55;
+            border-bottom: 2px solid #C6DED2;
+            padding-bottom: 8px;
+        }
+
+        #pictures {
+            text-align: center;
+        }
+
+        #pictures img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        #pictures img:hover {
+            transform: scale(1.04);
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #B5CDBF;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        input[type="submit"] {
+            background-color: #416B55;
+            color: white;
+            cursor: pointer;
+            padding: 10px 22px;
+            border: none;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #29483B;
+        }
+
+        iframe {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        footer {
+            background-color: #29483B;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img {
+            max-width: 85%;
+            max-height: 80vh;
+            border-radius: 8px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            section {
+                margin: 15px;
+                padding: 18px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            #pictures img {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Welcome to My Website</h1>
+        <p>A little place for my favorite things</p>
+    </header>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#pictures">PICTURES</a>
+        <a href="#contact">CONTACT</a>
+        <a href="#video">VIDEO</a>
+    </nav>
+
+    <section id="home">
+        <h2>Home</h2>
+        <p>Welcome to my one-page website! Here you can find information about my favorite animals, a contact form, and a video.</p>
+    </section>
+
+    <section id="pictures">
+        <h2>My Favorite Animals</h2>
+
+        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d"
+             alt="Dog"
+             onclick="openLightbox(this)">
+
+        <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131"
+             alt="Cat"
+             onclick="openLightbox(this)">
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+
+        <form>
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name">
+
+            <br><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email">
+
+            <br><br>
+
+            <input type="submit" value="Submit">
+        </form>
+    </section>
+
+    <section id="video">
+        <h2>My Favorite Video</h2>
+
+        <iframe width="560" height="315"
+            src="https://www.youtube.com/embed/f6OPAwpKO1o"
+            title="25 Cute Puppy Videos Compilation"
+            allowfullscreen>
+        </iframe>
+    </section>
+
+    <div id="myLightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <img id="lightboxImage" src="" alt="Enlarged animal image"
+             onclick="event.stopPropagation()">
+    </div>
+
+    <footer>
+        <p>&copy; 2026 My One-Page Website. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function openLightbox(image) {
+            document.getElementById("myLightbox").style.display = "flex";
+            document.getElementById("lightboxImage").src = image.src;
+        }
+
+        function closeLightbox() {
+            document.getElementById("myLightbox").style.display = "none";
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeLightbox();
+            }
+        });
+    </script>
+
+</body>
 </html>
