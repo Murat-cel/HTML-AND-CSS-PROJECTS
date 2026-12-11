@@ -4,44 +4,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>One-Page Website</title>
+    <title>My One-Page Website</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 20px;
+            margin: 0;
+            padding: 0;
+            background-color: #E8F3EE;
+            color: #29483B;
             line-height: 1.6;
         }
 
+        header {
+            background-color: #29483B;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        nav {
+            background-color: #C6DED2;
+            text-align: center;
+            padding: 15px;
+        }
+
         nav a {
-            margin-right: 15px;
+            color: #29483B;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+        }
+
+        nav a:hover {
+            color: #54866B;
+        }
+
+        section {
+            background-color: white;
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #416B55;
+            border-bottom: 2px solid #C6DED2;
+            padding-bottom: 8px;
+        }
+
+        #pictures {
+            text-align: center;
         }
 
         #pictures img {
             width: 300px;
             height: 200px;
             object-fit: cover;
-            cursor: pointer;
+            border-radius: 10px;
             margin: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
         }
 
+        #pictures img:hover {
+            transform: scale(1.04);
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #B5CDBF;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        input[type="submit"] {
+            background-color: #416B55;
+            color: white;
+            cursor: pointer;
+            padding: 10px 22px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #29483B;
+        }
+
+        iframe {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        footer {
+            background-color: #29483B;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+        }
+
+        /* LIGHTBOX IMAGE GALLERY */
         .lightbox {
             display: none;
             position: fixed;
             z-index: 1000;
-            padding-top: 60px;
             left: 0;
             top: 0;
             width: 100%;
             height: 100%;
             background-color: rgba(0, 0, 0, 0.9);
-            text-align: center;
+            justify-content: center;
+            align-items: center;
         }
 
         .lightbox img {
             max-width: 85%;
             max-height: 80vh;
-            margin: auto;
+            border-radius: 8px;
         }
 
         .close {
@@ -50,16 +139,36 @@
             right: 35px;
             color: white;
             font-size: 40px;
+            font-weight: bold;
             cursor: pointer;
         }
 
-        section {
-            margin: 30px 0;
+        @media (max-width: 600px) {
+            section {
+                margin: 15px;
+                padding: 18px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            #pictures img {
+                max-width: 100%;
+                height: auto;
+            }
         }
     </style>
 </head>
 
 <body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Welcome to My Website</h1>
+        <p>A little place for my favorite things</p>
+    </header>
 
     <!-- NAVIGATION -->
     <nav>
@@ -71,8 +180,8 @@
 
     <!-- HOME SECTION -->
     <section id="home">
-        <h1>Welcome to My One-Page Website</h1>
-        <p>Welcome to my website! This page contains information, pictures, a contact form, and a video.</p>
+        <h2>Home</h2>
+        <p>Welcome to my one-page website! Here you can find information about my favorite animals, a contact form, and a video.</p>
     </section>
 
     <!-- PICTURES SECTION -->
@@ -80,10 +189,12 @@
         <h2>My Favorite Animals</h2>
 
         <img src="https://images.unsplash.com/photo-1552053831-71594a27632d"
-             alt="Dog" onclick="openLightbox(this)">
+             alt="Dog"
+             onclick="openLightbox(this)">
 
         <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131"
-             alt="Cat" onclick="openLightbox(this)">
+             alt="Cat"
+             onclick="openLightbox(this)">
     </section>
 
     <!-- CONTACT SECTION -->
@@ -119,7 +230,8 @@
     <!-- LIGHTBOX -->
     <div id="myLightbox" class="lightbox" onclick="closeLightbox()">
         <span class="close" onclick="closeLightbox()">&times;</span>
-        <img id="lightboxImage" src="" alt="Enlarged image">
+        <img id="lightboxImage" src="" alt="Enlarged animal image"
+             onclick="event.stopPropagation()">
     </div>
 
     <!-- FOOTER -->
@@ -130,7 +242,7 @@
     <!-- JAVASCRIPT -->
     <script>
         function openLightbox(image) {
-            document.getElementById("myLightbox").style.display = "block";
+            document.getElementById("myLightbox").style.display = "flex";
             document.getElementById("lightboxImage").src = image.src;
         }
 
